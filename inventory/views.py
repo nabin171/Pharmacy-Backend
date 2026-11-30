@@ -1,3 +1,4 @@
+from drf_spectacular.utils import extend_schema
 from rest_framework import viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied, ValidationError
@@ -20,6 +21,7 @@ class InventoryViewSet(BranchScopedMixin, viewsets.ReadOnlyModelViewSet):
     serializer_class = InventorySerializer
     branch_field = "branch"
 
+    @extend_schema(request=StockAdjustSerializer, responses=InventorySerializer)
     @action(detail=True, methods=["post"], permission_classes=[IsBranchAdminOrAbove])
     def adjust(self, request, pk=None):
         inventory = self.get_object()   # branch-scoped: other branches give 404
@@ -38,6 +40,7 @@ class InventoryViewSet(BranchScopedMixin, viewsets.ReadOnlyModelViewSet):
 class StockInView(APIView):
     permission_classes = [IsBranchAdminOrAbove]
 
+    @extend_schema(request=StockInSerializer, responses={201: InventorySerializer})
     def post(self, request):
         s = StockInSerializer(data=request.data)
         s.is_valid(raise_exception=True)

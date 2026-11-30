@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: pharmacy-postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - pharmacy_pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  pharmacy_pgdata:
+    name: pharmacy_pgdata

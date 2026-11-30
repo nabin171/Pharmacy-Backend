@@ -27,6 +27,8 @@ class MedicineViewSet(viewsets.ModelViewSet):
     permission_classes = [SuperAdminOrReadOnly]
 
     def get_queryset(self):
+        if getattr(self, "swagger_fake_view", False):  # schema generation, no real user
+            return self.serializer_class.Meta.model.objects.none()
         user = self.request.user
         branch_q = Q()
         if user.role != User.Role.SUPER_ADMIN:
@@ -54,6 +56,8 @@ class BatchViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = BatchSerializer
 
     def get_queryset(self):
+        if getattr(self, "swagger_fake_view", False):  # schema generation, no real user
+            return self.serializer_class.Meta.model.objects.none()
         user = self.request.user
         qs = Batch.objects.select_related("medicine")
         if user.role != User.Role.SUPER_ADMIN:

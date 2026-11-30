@@ -1,3 +1,4 @@
+from drf_spectacular.utils import extend_schema
 from rest_framework import viewsets
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.response import Response
@@ -21,6 +22,7 @@ class InvoiceViewSet(BranchScopedMixin, viewsets.ReadOnlyModelViewSet):
     serializer_class = InvoiceSerializer
     branch_field = "branch"
 
+    @extend_schema(request=InvoiceCreateSerializer, responses={201: InvoiceSerializer, 200: InvoiceSerializer})
     def create(self, request):
         s = InvoiceCreateSerializer(data=request.data)
         s.is_valid(raise_exception=True)
