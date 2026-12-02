@@ -36,6 +36,7 @@ python manage.py createsuperuser   # gets role SUPER_ADMIN automatically
 python manage.py runserver
 ```
 
+- Home page (links to the docs and admin): http://127.0.0.1:8000/
 - Swagger UI: http://127.0.0.1:8000/api/docs/
 - OpenAPI schema: http://127.0.0.1:8000/api/schema/
 
